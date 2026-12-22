@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMERGENCY // MAGI-01 UN REGALO PARA TI</title>
+<meta name="claude:search" content="Página de regalo romántico para una pareja. Se abre una carta, se encienden estrellas con razones de amor hasta formar un corazón y hay vales para canjear. Sitio de aniversario con contador de días.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#090c0a;
+  --ink:#ff9a1f;
+  --muted:#39ff88;
+  --card:rgba(16,24,20,.92);
+  --border:rgba(255,154,31,.45);
+  --oro:#ff9a1f;
+  --rosa:#ff2a55;
+  --rosa-soft:rgba(255,42,85,.22);
+  --verde:#39ff88;
+  --shadow:0 0 0 1px rgba(255,154,31,.2),0 14px 36px rgba(0,0,0,.65);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090c0a;
+    --ink:#ff9a1f;
+    --muted:#39ff88;
+    --card:rgba(16,24,20,.92);
+    --border:rgba(255,154,31,.45);
+    --oro:#ff9a1f;
+    --rosa:#ff2a55;
+    --rosa-soft:rgba(255,42,85,.22);
+    --verde:#39ff88;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090c0a;
+  --ink:#ff9a1f;
+  --muted:#39ff88;
+  --card:rgba(16,24,20,.92);
+  --border:rgba(255,154,31,.45);
+  --oro:#ff9a1f;
+  --rosa:#ff2a55;
+  --rosa-soft:rgba(255,42,85,.22);
+  --verde:#39ff88;
+}
+:root[data-theme="light"]{
+  --bg:#f4efe6;
+  --ink:#1b241e;
+  --muted:#2b7a4b;
+  --card:#fffdf9;
+  --border:rgba(27,36,30,.28);
+  --oro:#d96b00;
+  --rosa:#c9183e;
+  --rosa-soft:rgba(201,24,62,.14);
+  --verde:#1f8a4c;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  background:
+    linear-gradient(90deg,rgba(57,255,136,.04) 1px,transparent 1px),
+    linear-gradient(rgba(57,255,136,.04) 1px,transparent 1px),
+    var(--bg);
+  background-size:28px 28px;
+  color:var(--ink);
+  font:17px/1.55 "IBM Plex Mono",monospace;
+  text-align:center;
+  transition:background .3s ease,color .3s ease;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:45;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,.14) 3px,
+    rgba(0,0,0,.14) 4px
+  );
+}
+.hazard{
+  height:12px;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--oro) 0px,
+    var(--oro) 10px,
+    #090c0a 10px,
+    #090c0a 20px
+  );
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.hud-tag{
+  display:inline-block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--verde);
+  border:1px solid rgba(57,255,136,.45);
+  padding:2px 8px;
+  border-radius:3px;
+  margin-bottom:8px;
+}
+h1,h2,h3{
+  font-family:"Oswald",sans-serif;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+main{max-width:480px;margin:auto;padding:24px 20px 60px}
+section{margin:52px 0}
+h1{font-size:2.45rem;line-height:1.12;margin:10px 0}
+h2{font-size:1.5rem;margin-bottom:14px}
+p{margin:10px 0}
+.sutil{font-size:.9rem;color:var(--muted)}
+
+button{
+  font-family:"Oswald",sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:2px solid var(--oro);
+  border-radius:4px;
+  padding:10px 22px;
+  background:rgba(9,12,10,.7);
+  color:var(--oro);
+  transition:transform .15s ease,background .2s ease,opacity .2s ease;
+}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:disabled{opacity:.65;cursor:default;transform:none}
+button.p{background:var(--rosa);border-color:var(--rosa);color:#fff;font-weight:700;box-shadow:0 0 18px rgba(255,42,85,.35)}
+button.mini{font-size:.82rem;padding:6px 12px;border-width:1.5px;border-color:var(--border)}
+
+/* Barra superior discreta */
+.barra{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  padding:10px 0 6px;
+  background:linear-gradient(to bottom,var(--bg) 75%,transparent);
+}
+
+/* Portada */
+#portada{
+  min-height:82vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.sobre{font-size:5.6rem;animation:flotar 3s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Carta */
+.carta{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--verde);
+  border-radius:6px;
+  padding:22px;
+  font-family:"Fraunces",Georgia,serif;
+  font-style:italic;
+  white-space:pre-line;
+  box-shadow:var(--shadow);
+}
+
+/* Contador real */
+.contador-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px 18px;
+  box-shadow:var(--shadow);
+}
+#dias{font-size:4rem;font-weight:700;color:var(--oro);line-height:1.05}
+#subcontador{font-size:.95rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.aniversario{
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 14px;
+  border-radius:99px;
+  background:var(--rosa-soft);
+  color:var(--rosa);
+  font-size:.9rem;
+  font-weight:700;
+}
+
+/* Constelación */
+.cielo-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px 14px 24px;
+  box-shadow:var(--shadow);
+}
+svg{width:100%;max-width:340px;display:block;margin:0 auto}
+#corazon-ruta{
+  fill:transparent;
+  stroke:var(--oro);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1),fill .7s ease;
+}
+#estrellas circle{
+  cursor:pointer;
+  transition:r .25s ease,fill .25s ease,opacity .25s ease;
+}
+.secreto{
+  margin-top:18px;
+  padding:16px;
+  border-radius:14px;
+  border:1.5px dashed var(--oro);
+  background:rgba(255,209,102,.1);
+  animation:aparecer .4s ease;
+}
+@keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Galería */
+.galeria-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.foto-item{
+  margin:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.foto-item img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  display:block;
+}
+.foto-item figcaption{
+  padding:8px 10px;
+  font-size:.82rem;
+  color:var(--muted);
+}
+.subir-wrap{
+  margin-top:14px;
+}
+
+/* Editor de carta */
+.carta-editor{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  text-align:left;
+}
+.carta-editor textarea{
+  width:100%;
+  margin-top:10px;
+  padding:14px;
+  border-radius:14px;
+  border:1.5px solid var(--border);
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+  line-height:1.5;
+  resize:vertical;
+}
+.carta-editor textarea:focus{
+  outline:none;
+  border-color:var(--rosa);
+}
+.editor-acciones{
+  margin-top:12px;
+  text-align:center;
+}
+
+/* Pregunta y botón No acotado */
+.arena{
+  position:relative;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:16px;
+  border-radius:18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+#no{transition:transform .18s ease}
+
+/* Modales / Lightbox */
+.modal-fondo{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(15,8,30,.72);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(3px);
+}
+.modal-caja{
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:20px;
+  max-width:400px;
+  width:100%;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  text-align:center;
+}
+.modal-caja img{
+  max-width:100%;
+  max-height:60vh;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:60;
+  background:var(--ink);
+  color:var(--bg);
+  padding:10px 18px;
+  border-radius:99px;
+  font-size:.9rem;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+
+/* Lluvia */
+.cae{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:40;animation:c 3s linear forwards}
+@keyframes c{to{transform:translateY(110vh) rotate(300deg)}}
+
+.pie{
+  margin-top:46px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+@media (prefers-reduced-motion:reduce){
+  .cae,.sobre,.emergency-banner{display:none!important;animation:none!important}
+  #corazon-ruta,#no{transition:none!important}
+}
+
+/* EMERGENCY & EVA-02 extras */
+.emergency-banner{
+  background:var(--rosa);
+  color:#fff;
+  font-family:"Oswald",sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:.82rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:3px;
+  animation:alerta 1.6s ease-in-out infinite;
+}
+@keyframes alerta{
+  0%,100%{opacity:1;box-shadow:0 0 14px rgba(255,42,85,.5)}
+  50%{opacity:.78;box-shadow:0 0 4px rgba(255,42,85,.2)}
+}
+:root[data-theme="eva02"]{
+  --bg:#16070b;
+  --ink:#ff7b29;
+  --muted:#ff3b5c;
+  --card:rgba(36,10,16,.94);
+  --border:rgba(255,59,92,.55);
+  --oro:#ff9a1f;
+  --rosa:#e61938;
+  --rosa-soft:rgba(230,25,56,.24);
+  --verde:#ffbe3b;
+  --shadow:0 0 0 1px rgba(255,59,92,.25),0 14px 36px rgba(0,0,0,.75);
+}
+.sync-wrap{
+  margin-top:14px;
+  text-align:left;
+}
+.sync-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:.78rem;
+  color:var(--verde);
+  margin-bottom:6px;
+  letter-spacing:.08em;
+}
+.sync-barra{
+  height:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+  border-radius:2px;
+  overflow:hidden;
+}
+.sync-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--verde),var(--oro),var(--rosa));
+  transition:width .5s ease;
+}
+.hazard.bottom{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:30;
+}
+
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<main>
+  <div class="barra">
+    <button class="mini" id="btn-audio" aria-pressed="false" title="Reproducir o silenciar música">🔇 Audio</button>
+    <button class="mini" id="btn-tema" title="Cambiar tema">🌓 Auto</button>
+  </div>
+
+  <div id="portada">
+    <div class="emergency-banner" role="alert">EMERGENCY // PATRÓN AZUL DETECTADO</div>
+    <span class="hud-tag">NERV TOKYO-3 // MAGI SYSTEM</span>
+    <div class="sobre" aria-hidden="true">💌</div>
+    <h1>Tienes un regalo</h1>
+    <p>Clasificación: A-17. Hecho especialmente para ti.</p>
+    <button class="p" id="abrir">Desplegar regalo</button>
+  </div>
+
+  <div id="regalo" hidden>
+    <h1 id="saludo"></h1>
+    <p class="carta" id="carta"></p>
+
+    <section>
+      <div class="contador-card">
+        <p>Llevamos</p>
+        <div id="dias">0</div>
+        <p>días escribiendo nuestra historia</p>
+        <div id="subcontador" aria-live="polite"></div>
+        <div id="aviso-aniversario" class="aniversario" hidden></div>
+        <div class="sync-wrap">
+          <div class="sync-meta">
+            <span>SYNC RATIO</span>
+            <span id="sync-valor">0.0%</span>
+          </div>
+          <div class="sync-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sync-barra-wrap">
+            <div class="sync-fill" id="sync-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="hud-tag">SYNC RATIO // CONSTELLATION</span>
+      <h2>Nuestro cielo</h2>
+      <div class="cielo-card">
+        <svg viewBox="0 0 300 260" role="img" aria-label="Estrellas que forman un corazón">
+          <path id="corazon-ruta" d="M150,232 C150,232 32,162 32,88 C32,46 66,22 104,22 C128,22 143,35 150,52 C157,35 172,22 196,22 C234,22 268,46 268,88 C268,162 150,232 150,232 Z"/>
+          <g id="estrellas"></g>
+        </svg>
+        <p id="razon" aria-live="polite">Cada estrella guarda una razón. Toca el botón o una estrella encendida.</p>
+        <button class="p" id="encender">Encender una estrella</button>
+
+        <div id="mensaje-secreto" class="secreto" hidden>
+          <h3>✨ Mensaje secreto desbloqueado</h3>
+          <p id="texto-secreto"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-fotos">
+      <span class="hud-tag">LCL ARCHIVE // MEMORY</span>
+      <h2>Nuestros recuerdos</h2>
+      <p class="sutil" id="fotos-vacio">Todavía no agregaste fotos aquí. Puedes añadirlas desde tu compu o editar <code>DATOS.fotos</code>.</p>
+      <div class="galeria-grid" id="galeria"></div>
+      <div class="subir-wrap">
+        <input type="file" id="input-foto" accept="image/*" multiple hidden>
+        <button class="mini" id="btn-subir-foto">➕ Agregar foto desde tu dispositivo</button>
+      </div>
+    </section>
+
+    <section id="sec-me-amas">
+      <button class="p" id="btn-me-amas">Me amas ?</button>
+    </section>
+
+    <section id="sec-escribir-carta" hidden>
+      <span class="hud-tag">MAGI-01 MELCHIOR // TRANSMIT</span>
+      <h2>Nuestra carta</h2>
+      <div class="carta-editor">
+        <p class="sutil">Aquí podemos escribirnos una carta especial. Todo se guarda en este navegador.</p>
+        <textarea id="textarea-carta" rows="6" placeholder="Escribe tu carta aquí..."></textarea>
+        <div class="editor-acciones">
+          <button class="p" id="btn-guardar-carta">Guardar carta 💌</button>
+        </div>
+        <p id="carta-guardada-msg" class="sutil" hidden>¡Carta guardada!</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="hud-tag">FINAL DIRECTIVE</span>
+      <h2 id="pregunta">¿Seguimos sumando días juntos?</h2>
+      <div class="arena" id="arena">
+        <button class="p" id="si">Sí</button>
+        <button id="no">No</button>
+      </div>
+    </section>
+
+    <p id="firma"></p>
+
+    <div class="pie">
+      <button class="mini" id="btn-reiniciar">↺ Reiniciar progreso (pruebas)</button>
+    </div>
+  </div>
+</main>
+
+<!-- Modal para razones -->
+<div class="modal-fondo" id="modal-razon" hidden role="dialog" aria-modal="true" aria-labelledby="modal-razon-titulo">
+  <div class="modal-caja">
+    <h3 id="modal-razon-titulo">⭐ Estrella</h3>
+    <p id="modal-razon-texto"></p>
+    <button class="p" id="cerrar-razon">Cerrar</button>
+  </div>
+</div>
+
+<!-- Lightbox para fotos -->
+<div class="modal-fondo" id="modal-foto" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <div class="modal-caja">
+    <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+    <p id="lightbox-pie" class="sutil"></p>
+    <button class="p" id="cerrar-foto">Cerrar</button>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+// ========================
+// PERSONALIZA AQUÍ
+// ========================
+const DATOS = {
+  nombre: "mi amor",
+  firma: "Con todo mi cariño",
+  // Fecha real de inicio en formato YYYY-MM-DD (o YYYY-MM-DDTHH:MM:SS)
+  fechaInicio: "2026-01-22T00:00:00",
+  carta: "Quería regalarte algo que no se pueda envolver.\nAsí que hice este pequeño rincón, solo para ti.",
+  mensajeSecreto: "Gracias por ser mi persona favorita en cada día normal y en cada aventura. Lo mejor de nuestra historia todavía está por escribirse. 💗",
+  // Si tienes un archivo mp3 o nota de voz, pon la ruta o URL aquí. Si queda vacío, usa una melodía suave generada en el navegador.
+  audioUrl: "Neon Genesis Evangelion - Good_ Or Don_t Be(MP3_160K).mp3",
+  razones: [
+    "Podemos hablar de todo.",
+    "Me haces sentir segura.",
+    "Me animas cuando dudo.",
+    "Me alegras el día.",
+    "Me escuchas de verdad.",
+    "Me haces sentir algo inexplicable.",
+    "Me gusta jugar contigo.",
+    "Me divierte hablar contigo.",
+    "Me encantas.",
+    "Porque eres tú."
+  ],
+  vales: [
+    "Un abrazo de diez minutos",
+    "Una cena a tu elección",
+    "Tarde de película, tú eliges",
+    "Un desayuno en la cama"
+  ],
+  // Puedes poner strings ("foto1.jpg") u objetos ({ src: "foto1.jpg", pie: "Nuestro viaje" })
+  fotos: []
+};
+
+const STORAGE_KEY = "un_regalo_para_ti_estado_v2";
+const $ = id => document.getElementById(id);
+const nuevo = (tag, texto) => {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+};
+
+const P = [
+  [150,52],[196,22],[252,44],[268,94],[234,158],
+  [150,232],[66,158],[32,94],[48,44],[104,22]
+];
+
+function cargarEstado(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { valesCanjeados: {}, respondioSi: false, estrellas: 0, tema: "auto", fotosLocales: [] };
+  } catch {
+    return { valesCanjeados: {}, respondioSi: false, estrellas: 0, tema: "auto", fotosLocales: [] };
+  }
+}
+
+function guardarEstado(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  } catch {}
+}
+
+let estado = cargarEstado();
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast._id);
+  toast._id = setTimeout(() => t.hidden = true, 2600);
+}
+
+// ========================
+// TEMA (Auto / Claro / Oscuro)
+// ========================
+const TEMAS = ["auto", "eva02", "light", "dark"];
+const ETIQUETAS_TEMA = { auto: "🌓 Auto", eva02: "🔴 EVA-02", light: "☀️ Claro", dark: "🌙 Oscuro" };
+function aplicarTema(tema){
+  estado.tema = TEMAS.includes(tema) ? tema : "auto";
+  if (estado.tema === "auto") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", estado.tema);
+  }
+  $("btn-tema").textContent = ETIQUETAS_TEMA[estado.tema];
+  guardarEstado();
+}
+$("btn-tema").onclick = () => {
+  const idx = (TEMAS.indexOf(estado.tema) + 1) % TEMAS.length;
+  aplicarTema(TEMAS[idx]);
+};
+aplicarTema(estado.tema || "auto");
+
+// ========================
+// AUDIO / MÚSICA SUAVE
+// ========================
+let audioEl = null;
+let audioCtx = null;
+let melodTimer = null;
+let audioActivo = false;
+
+function tocarNotaSuave(freq, dur){
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur + 0.02);
+}
+
+function alternarAudio(){
+  const btn = $("btn-audio");
+  if (!audioActivo) {
+    audioActivo = true;
+    btn.textContent = "🔊 Audio";
+    btn.setAttribute("aria-pressed", "true");
+    if (DATOS.audioUrl) {
+      if (!audioEl) {
+        audioEl = new Audio(DATOS.audioUrl);
+        audioEl.loop = true;
+      }
+      audioEl.play().catch(() => toast("No se pudo reproducir el archivo de audio."));
+    } else {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const notas = [196.00, 293.66, 329.63, 392.00, 293.66, 246.94];
+        let i = 0;
+        tocarNotaSuave(notas[i++ % notas.length], 1.1);
+        melodTimer = setInterval(() => tocarNotaSuave(notas[i++ % notas.length], 1.1), 1200);
+      }
+    }
+  } else {
+    audioActivo = false;
+    btn.textContent = "🔇 Audio";
+    btn.setAttribute("aria-pressed", "false");
+    if (audioEl) audioEl.pause();
+    if (melodTimer) {
+      clearInterval(melodTimer);
+      melodTimer = null;
+    }
+  }
+}
+$("btn-audio").onclick = alternarAudio;
+
+// ========================
+// TEXTOS Y CONTADOR REAL
+// ========================
+$("saludo").textContent = `Para ti, ${DATOS.nombre}`;
+$("carta").textContent = DATOS.carta;
+$("firma").textContent = `${DATOS.firma} 💗`;
+$("texto-secreto").textContent = DATOS.mensajeSecreto;
+
+function actualizarContador(){
+  const inicio = new Date(DATOS.fechaInicio);
+  const ahora = new Date();
+  let diff = Math.max(0, ahora - inicio);
+  const dias = Math.floor(diff / 86400000);
+  const horas = Math.floor((diff % 86400000) / 3600000);
+  const minutos = Math.floor((diff % 3600000) / 60000);
+  const segundos = Math.floor((diff % 60000) / 1000);
+  $("dias").textContent = dias;
+  $("subcontador").textContent = `${horas} h · ${minutos} min · ${segundos} s juntos`;
+
+  const aviso = $("aviso-aniversario");
+  if (ahora.getDate() === inicio.getDate() && ahora.getMonth() === inicio.getMonth() && dias > 0) {
+    const anios = ahora.getFullYear() - inicio.getFullYear();
+    aviso.textContent = `🎉 ¡Feliz aniversario! (${anios} ${anios === 1 ? "año" : "años"})`;
+    aviso.hidden = false;
+  } else if (ahora.getDate() === inicio.getDate() && dias > 0) {
+    aviso.textContent = "✨ ¡Hoy es nuestro cumple-mes!";
+    aviso.hidden = false;
+  } else {
+    aviso.hidden = true;
+  }
+}
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+// ========================
+// CONSTELACIÓN SUAVE + MODAL
+// ========================
+const ruta = $("corazon-ruta");
+const largoRuta = ruta.getTotalLength();
+ruta.style.strokeDasharray = `${largoRuta}`;
+ruta.style.strokeDashoffset = `${largoRuta}`;
+
+const gEstrellas = $("estrellas");
+P.forEach(([x, y], idx) => {
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", x);
+  c.setAttribute("cy", y);
+  c.setAttribute("r", "5");
+  c.setAttribute("fill", "var(--ink)");
+  c.setAttribute("opacity", ".3");
+  c.addEventListener("click", () => {
+    if (idx < nEstrellas) abrirModalRazon(idx);
+  });
+  gEstrellas.appendChild(c);
+});
+
+let nEstrellas = 0;
+
+function abrirModalRazon(idx){
+  $("modal-razon-titulo").textContent = `⭐ Estrella ${idx + 1} de ${P.length}`;
+  $("modal-razon-texto").textContent = DATOS.razones[idx] || "Porque sí.";
+  $("modal-razon").hidden = false;
+}
+$("cerrar-razon").onclick = () => $("modal-razon").hidden = true;
+$("modal-razon").onclick = e => { if (e.target === $("modal-razon")) $("modal-razon").hidden = true; };
+
+function pintarEstrellas(cantidad, mostrarModal){
+  nEstrellas = Math.min(cantidad, P.length);
+  for (let i = 0; i < P.length; i++) {
+    const c = gEstrellas.children[i];
+    if (i < nEstrellas) {
+      c.setAttribute("r", "8.5");
+      c.setAttribute("fill", "var(--oro)");
+      c.setAttribute("opacity", "1");
+    } else {
+      c.setAttribute("r", "5");
+      c.setAttribute("fill", "var(--ink)");
+      c.setAttribute("opacity", ".3");
+    }
+  }
+  const progreso = nEstrellas / P.length;
+  ruta.style.strokeDashoffset = `${largoRuta * (1 - progreso)}`;
+  const pct = (progreso * 100).toFixed(1);
+  if ($("sync-valor")) $("sync-valor").textContent = `${pct}%`;
+  if ($("sync-fill")) $("sync-fill").style.width = `${pct}%`;
+  if ($("sync-barra-wrap")) $("sync-barra-wrap").setAttribute("aria-valuenow", Math.round(progreso * 100));
+  if (nEstrellas > 0) {
+    $("razon").textContent = DATOS.razones[nEstrellas - 1] || "Porque sí.";
+  }
+  if (nEstrellas === P.length) {
+    ruta.style.fill = "var(--rosa-soft)";
+    $("encender").textContent = "Cielo completo ✨";
+    $("encender").disabled = true;
+    $("mensaje-secreto").hidden = false;
+  } else {
+    ruta.style.fill = "transparent";
+    $("encender").textContent = "Encender una estrella";
+    $("encender").disabled = false;
+    $("mensaje-secreto").hidden = true;
+  }
+  if (mostrarModal && nEstrellas > 0) {
+    abrirModalRazon(nEstrellas - 1);
+  }
+}
+
+$("encender").onclick = () => {
+  if (nEstrellas >= P.length) return;
+  pintarEstrellas(nEstrellas + 1, true);
+  estado.estrellas = nEstrellas;
+  guardarEstado();
+  if (nEstrellas === P.length) lluvia();
+};
+pintarEstrellas(estado.estrellas || 0, false);
+
+// ========================
+// GALERÍA CON PIES DE FOTO Y LIGHTBOX
+// ========================
+function abrirLightbox(src, pie){
+  $("lightbox-img").src = src;
+  $("lightbox-pie").textContent = pie || "Un recuerdo nuestro";
+  $("modal-foto").hidden = false;
+}
+$("cerrar-foto").onclick = () => $("modal-foto").hidden = true;
+$("modal-foto").onclick = e => { if (e.target === $("modal-foto")) $("modal-foto").hidden = true; };
+
+function renderFotos(){
+  const cont = $("galeria");
+  cont.innerHTML = "";
+  const listaBase = (DATOS.fotos || []).map(item =>
+    typeof item === "string" ? { src: item, pie: "Un recuerdo nuestro" } : item
+  );
+  const todas = [...listaBase, ...(estado.fotosLocales || [])];
+  $("fotos-vacio").hidden = todas.length > 0;
+
+  todas.forEach(item => {
+    const fig = nuevo("figure");
+    fig.className = "foto-item";
+    const img = new Image();
+    img.src = item.src;
+    img.alt = item.pie || "Un recuerdo nuestro";
+    const cap = nuevo("figcaption", item.pie || "Un recuerdo nuestro");
+    fig.append(img, cap);
+    fig.onclick = () => abrirLightbox(item.src, item.pie);
+    cont.append(fig);
+  });
+}
+renderFotos();
+
+$("btn-subir-foto").onclick = () => $("input-foto").click();
+$("input-foto").onchange = e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const pie = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+      estado.fotosLocales = estado.fotosLocales || [];
+      estado.fotosLocales.push({ src: ev.target.result, pie });
+      guardarEstado();
+      renderFotos();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = "";
+  toast("Foto agregada a la galería.");
+};
+
+// ========================
+// BOTÓN "ME AMAS ?" Y SECCIÓN PARA ESCRIBIR CARTA
+// ========================
+if (estado.cartaEscrita) {
+  $("textarea-carta").value = estado.cartaEscrita;
+}
+
+$("btn-me-amas").onclick = () => {
+  const sec = $("sec-escribir-carta");
+  sec.hidden = false;
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  lluvia();
+};
+
+$("btn-guardar-carta").onclick = () => {
+  estado.cartaEscrita = $("textarea-carta").value;
+  guardarEstado();
+  $("carta-guardada-msg").hidden = false;
+  toast("¡Carta guardada!");
+  setTimeout(() => { $("carta-guardada-msg").hidden = true; }, 2500);
+};
+
+// ========================
+// BOTÓN "SÍ" PERSISTENTE Y "NO" ACOTADO
+// ========================
+function aplicarSi(conLluvia){
+  $("pregunta").textContent = "Sabía que dirías que sí 🥰";
+  $("no").hidden = true;
+  if (conLluvia) lluvia();
+}
+if (estado.respondioSi) aplicarSi(false);
+
+$("si").onclick = () => {
+  estado.respondioSi = true;
+  guardarEstado();
+  aplicarSi(true);
+};
+
+const huir = () => {
+  const arena = $("arena").getBoundingClientRect();
+  const btn = $("no").getBoundingClientRect();
+  const maxX = Math.max(0, (arena.width - btn.width) / 2 - 12);
+  const maxY = Math.max(0, (arena.height - btn.height) / 2 - 10);
+  const dx = (Math.random() * 2 - 1) * maxX;
+  const dy = (Math.random() * 2 - 1) * maxY;
+  $("no").style.transform = `translate(${dx}px, ${dy}px)`;
+};
+$("no").onpointerenter = huir;
+$("no").onclick = huir;
+
+// ========================
+// LLUVIA, PORTADA Y REINICIO
+// ========================
+function lluvia(){
+  for (let i = 0; i < 28; i++) {
+    const s = nuevo("span", i % 3 ? "💗" : "✨");
+    s.className = "cae";
+    s.style.left = Math.random() * 94 + "vw";
+    s.style.animationDelay = Math.random() * 1.4 + "s";
+    document.body.append(s);
+    setTimeout(() => s.remove(), 5000);
+  }
+}
+
+$("abrir").onclick = () => {
+  $("portada").hidden = true;
+  $("regalo").hidden = false;
+  scrollTo(0, 0);
+  if (!audioActivo) {
+    alternarAudio();
+  }
+  lluvia();
+};
+
+$("btn-reiniciar").onclick = () => {
+  if (!confirm("¿Reiniciar estrellas, carta escrita y respuesta?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  estado = { respondioSi: false, estrellas: 0, tema: estado.tema, fotosLocales: [], cartaEscrita: "" };
+  pintarEstrellas(0, false);
+  $("textarea-carta").value = "";
+  $("sec-escribir-carta").hidden = true;
+  renderFotos();
+  $("pregunta").textContent = "¿Seguimos sumando días juntos?";
+  $("no").hidden = false;
+  $("no").style.transform = "translate(0,0)";
+  toast("Progreso reiniciado.");
+};
+</script>
+<div class="hazard bottom" aria-hidden="true"></div>
+</body>
+</html>
